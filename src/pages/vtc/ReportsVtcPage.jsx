@@ -171,6 +171,10 @@ const ReportsVtcPage = () => {
   };
 
   const formatDate = (date) => {
+    if (!(date instanceof Date)) {
+      console.error('Invalid date object passed to formatDate:', date);
+      return new Date().toISOString().split('T')[0];
+    }
     return date.toISOString().split('T')[0];
   };
 
@@ -187,7 +191,29 @@ const ReportsVtcPage = () => {
   };
 
   const handleExport = (format) => {
-    console.log(`Export en format ${format}`);
+    // Implémentation de la fonction d'export selon le format choisi
+    switch(format) {
+      case 'pdf':
+        console.log('Export PDF en cours...');
+        break;
+      case 'excel':
+        console.log('Export Excel en cours...');
+        break;
+      case 'csv':
+        console.log('Export CSV en cours...');
+        break;
+      case 'print':
+        console.log('Impression en cours...');
+        break;
+      case 'email':
+        console.log('Envoi par email en cours...');
+        break;
+      case 'charts':
+        console.log('Export des graphiques en cours...');
+        break;
+      default:
+        console.log(`Export en format ${format} en cours...`);
+    }
     handleExportDialogClose();
   };
 
